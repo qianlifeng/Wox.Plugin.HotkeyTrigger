@@ -69,6 +69,8 @@ describe("shortcut parsing and matching", () => {
     const results = await plugin.query(ctx, makeQuery("SHOT"))
 
     expect(results).toHaveLength(1)
+    expect(results[0].Actions?.[0].Icon?.ImageType).toBe("svg")
+    expect(results[0].Actions?.[0].Icon?.ImageData).toContain("var(--wox-theme-icon-color)")
     expect(results[0].Title).toBe("Screenshot")
     expect(results[0].Tails).toEqual(expect.arrayContaining([expect.objectContaining({ Type: "text", Text: "jp, shot, screenshot" }), expect.objectContaining({ Type: "text", Text: "ctrl+alt+a" })]))
   })
