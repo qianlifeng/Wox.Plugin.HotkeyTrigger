@@ -66,9 +66,12 @@ describe("shortcut parsing and matching", () => {
       API: makeAPI(JSON.stringify([{ keywords: "jp, shot, JP, screenshot", name: "Screenshot", hotkey: "ctrl+alt+a", enabled: true }]))
     })
 
-    const results = await plugin.query(ctx, makeQuery("SHOT"))
+    const response = await plugin.query(ctx, makeQuery("SHOT"))
+    const results = Array.isArray(response) ? response : response.Results
 
     expect(results).toHaveLength(1)
+    expect(results[0].Actions?.[0].Icon?.ImageType).toBe("svg")
+    expect(results[0].Actions?.[0].Icon?.ImageData).toContain("var(--wox-theme-icon-color)")
     expect(results[0].Title).toBe("Screenshot")
     expect(results[0].Tails).toEqual(expect.arrayContaining([expect.objectContaining({ Type: "text", Text: "jp, shot, screenshot" }), expect.objectContaining({ Type: "text", Text: "ctrl+alt+a" })]))
   })
@@ -85,7 +88,8 @@ describe("shortcut parsing and matching", () => {
       )
     })
 
-    const results = await plugin.query(ctx, makeQuery("jp"))
+    const response = await plugin.query(ctx, makeQuery("jp"))
+    const results = Array.isArray(response) ? response : response.Results
 
     expect(results.map((result: { Title: string }) => result.Title)).toEqual(["Quick Screenshot", "JP Screenshot"])
   })
@@ -105,7 +109,8 @@ describe("shortcut parsing and matching", () => {
       API: makeAPI(JSON.stringify([{ keywords: "jp", name: "Screenshot", hotkey: "ctrl+alt+a", enabled: true }]), calls)
     })
 
-    const [result] = await plugin.query(ctx, makeQuery("jp"))
+    const response = await plugin.query(ctx, makeQuery("jp"))
+    const [result] = Array.isArray(response) ? response : response.Results
     await (result.Actions?.[0] as ExecuteResultAction).Action(ctx, { ResultId: "r1", ResultActionId: "a1", ContextData: {} })
 
     expect(calls).toEqual(["get:shortcuts", "log:Info:Init finished", "hide", "delay:120", "send:ctrl+alt+a"])

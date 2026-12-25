@@ -1,6 +1,12 @@
 import { execFile } from "child_process"
 import { ActionContext, Context, Plugin, PluginInitParams, PublicAPI, Query, Result } from "@wox-launcher/wox-plugin"
 
+const EXECUTE_ICON = {
+  ImageType: "svg",
+  ImageData:
+    '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--wox-theme-icon-color)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5h5.5L9 22l10-13h-6z"/></svg>'
+} as const
+
 const SHORTCUTS_SETTING_KEY = "shortcuts"
 const ACTION_DELAY_MS = 120
 const ICON = { ImageType: "relative" as const, ImageData: "images/app.png" }
@@ -240,6 +246,7 @@ function buildResult(shortcut: HotkeyShortcut, score: number, api: PublicAPI, se
     Actions: [
       {
         Name: "Trigger hotkey",
+        Icon: EXECUTE_ICON,
         IsDefault: true,
         ContextData: {
           hotkey: shortcut.hotkey,
