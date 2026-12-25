@@ -9,7 +9,7 @@ const EXECUTE_ICON = {
 
 const SHORTCUTS_SETTING_KEY = "shortcuts"
 const ACTION_DELAY_MS = 120
-const ICON = { ImageType: "relative" as const, ImageData: "images/app.png" }
+const ICON = { ImageType: "relative" as const, ImageData: "images/app.svg" }
 
 export interface HotkeyShortcut {
   id: string
